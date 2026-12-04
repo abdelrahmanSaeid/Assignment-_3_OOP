@@ -16,7 +16,7 @@ class  NumericalGameBoard : public bgf::Board<int>
 {
 
 private:
-	static constexpr int BLANK = 10; 
+	static constexpr int BLANK = 0; 
 	std::set<int> usedNumbers; 
 
 public:
