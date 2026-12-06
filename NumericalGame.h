@@ -17,7 +17,6 @@ class  NumericalGameBoard : public bgf::Board<int>
 
 private:
 	static constexpr int BLANK = 0; 
-	std::set<int> usedNumbers; 
 
 public:
 	NumericalGameBoard();
@@ -28,12 +27,13 @@ public:
 	bool is_win(const bgf::Player<int>& player) const override; 
 	bool is_draw(const bgf::Player<int>& player) const override;
 
+	std::set<int> usedNumbers;
 
 	// hansta5demo ba3den for AI player:
 
    //bool undo_move(const bgf::Move<int>& move) override;
    //std::unique_ptr<bgf::Board<int>> clone() const override; // hat nos5a mn el board
-   //std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override; // byshof el amakn el fadia 3lshan yl3ab
+   std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override; // byshof el amakn el fadia 3lshan yl3ab
 };
 
 
@@ -58,7 +58,6 @@ class NumericalGameConsoleUI : public bgf::ConsoleUI<int>
 {
 public:
 	NumericalGameConsoleUI(); 
-
 	std::array<std::shared_ptr<bgf::Player<int>>, 2> setup_players() override; 
 	std::optional<bgf::Move<int>> get_human_move(const bgf::Player<int>& player) override;
 };
