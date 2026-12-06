@@ -11,7 +11,7 @@
  constexpr int ODD_PLAYER = 1; 
  constexpr int EVEN_PLAYER = 2;
 
-//da class el board:
+// ده كلاس البورد:
 class  NumericalGameBoard : public bgf::Board<int> 
 {
 
@@ -22,38 +22,38 @@ public:
 	NumericalGameBoard();
 
 
-	// for human players:
+	// دوال اللاعب العادي:
 	bool update_board(const bgf::Move<int>& move) override; 
 	bool is_win(const bgf::Player<int>& player) const override; 
 	bool is_draw(const bgf::Player<int>& player) const override;
 
 	std::set<int> usedNumbers;
 
-	// hansta5demo ba3den for AI player:
+	// هنستخدمهم بعدين للـ AI:
 
    //bool undo_move(const bgf::Move<int>& move) override;
-   //std::unique_ptr<bgf::Board<int>> clone() const override; // hat nos5a mn el board
-   std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override; // byshof el amakn el fadia 3lshan yl3ab
+   //std::unique_ptr<bgf::Board<int>> clone() const override; // بياخد نسخة من البورد
+   std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override; // بيشوف الأماكن الفاضية عشان يلعب فيها
 };
 
 
-/* da class el AI player :
-	class NumericalGameMinimaxPlayer : public bgf::Player<int> // bna5od board mn eldoctor
+/* ده كلاس الـ AI:
+	class NumericalGameMinimaxPlayer : public bgf::Player<int> // وارث من كلاس اللاعب الأساسي
 	{
 	private:
-		int opponent_symbol() const; // byt5yl ramz el player el tany 3lsha ytwk3 rd f3lo
-		int minimax(bgf::Board<int>& sim_board, int depth, bool is_maximizing) const; // by3ml board fe 5yalo ygrab fiha 3lshan y3ml 5ta llmksab
+		int opponent_symbol() const; // بيتوقع رمز اللاعب التاني عشان يحسب رد فعله
+		int minimax(bgf::Board<int>& sim_board, int depth, bool is_maximizing) const; // بيعمل بورد وهمي يجرب فيه عشان يلاقي أحسن خطة للمكسب
 	
 	public:
-		NumericalGameMinimaxPlayer(std::string name, int symbol);// da t3reef lel IA player (m3lomato)
+		NumericalGameMinimaxPlayer(std::string name, int symbol); // الكونستراكتور بتاع الـ AI
 		
-		std::optional<bgf::Move<int>> choose_move() override; // el AI by5tar 7araka fe doro
+		std::optional<bgf::Move<int>> choose_move() override; // الـ AI بيختار الحركة بتاعته في دوره
 	}; */
 
 
 
 
-// da class el UI elle byt3aml m3 el usser:
+// ده كلاس الـ UI اللي بيتعامل مع اليوزر:
 class NumericalGameConsoleUI : public bgf::ConsoleUI<int>  
 {
 public:
