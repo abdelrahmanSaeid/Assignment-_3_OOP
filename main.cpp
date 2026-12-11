@@ -85,7 +85,7 @@ int main() {
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
              << "4. Five-by-Five X-O (5x5)\n"
-             << "5. Word Game\n"   
+             << "5. Word Game (3x3)\n"   
              << "0. Exit\n"
              << "Choose a game: ";
 
