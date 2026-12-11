@@ -2,7 +2,7 @@
 #include "XO_Game.h"
 #include "NumericalGame.h"
 #include "Memory_TicTacToe.h"
-
+#include "FiveByFive_Game.h"
 #include <iostream>
 #include <limits>
 
@@ -41,6 +41,24 @@ void play_memory_tic_tac_toe() {
     game.run();
 }
 
+// ==================== FiveByFive_Game ====================
+
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+
+    int score1 = board->count_three_in_a_row(players[0]->get_symbol());
+    int score2 = board->count_three_in_a_row(players[1]->get_symbol());
+
+    cout << "\n--- Final Score ---\n";
+    cout << players[0]->get_name() << " (" << players[0]->get_symbol() << "): " << score1 << " points\n";
+    cout << players[1]->get_name() << " (" << players[1]->get_symbol() << "): " << score2 << " points\n";
+    cout << "-------------------\n";
+}
 // ==================== Main Menu ====================
 
 int main() {
@@ -53,6 +71,7 @@ int main() {
              << "1. Classic X-O (3x3)\n"
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
+             << "4. Five-by-Five X-O (5x5)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -79,6 +98,10 @@ int main() {
 
         case 3:
             play_memory_tic_tac_toe();
+            break;
+
+        case 4:
+            play_five_by_five();
             break;
 
         default:
