@@ -3,6 +3,7 @@
 #include "NumericalGame.h"
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
+#include "Word_Game.h"
 #include <iostream>
 #include <limits>
 
@@ -44,8 +45,8 @@ void play_memory_tic_tac_toe() {
 // ==================== FiveByFive_Game ====================
 
 void play_five_by_five() {
-    auto ui = std::make_shared<FiveByFiveConsoleUI>();
-    auto board = std::make_shared<FiveByFiveBoard>();
+    auto ui = make_shared<FiveByFiveConsoleUI>();
+    auto board = make_shared<FiveByFiveBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -59,6 +60,18 @@ void play_five_by_five() {
     cout << players[1]->get_name() << " (" << players[1]->get_symbol() << "): " << score2 << " points\n";
     cout << "-------------------\n";
 }
+
+// ==================== word_game ====================
+
+void play_word_game() {
+    auto ui = make_shared<WordConsoleUI>();
+    auto board = make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 // ==================== Main Menu ====================
 
 int main() {
@@ -72,6 +85,7 @@ int main() {
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
              << "4. Five-by-Five X-O (5x5)\n"
+             << "5. Word Game\n"   
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -103,6 +117,10 @@ int main() {
         case 4:
             play_five_by_five();
             break;
+            
+        case 5:
+            play_word_game();
+            break;   
 
         default:
             cout << "Invalid choice. Try again.\n";
