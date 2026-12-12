@@ -4,6 +4,7 @@
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
+#include "MisereGame.h"
 #include <iostream>
 #include <limits>
 
@@ -72,6 +73,17 @@ void play_word_game() {
     game.run();
 }
 
+// ==================== Misere Game ====================
+
+void play_misere_game() {
+    auto ui = make_shared<MisereGameConsoleUI>();
+    auto board = make_shared<MisereGameBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 // ==================== Main Menu ====================
 
 int main() {
@@ -85,7 +97,8 @@ int main() {
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
              << "4. Five-by-Five X-O (5x5)\n"
-             << "5. Word Game (3x3)\n"   
+             << "5. Word Game (3x3)\n" 
+             << "6. Misere X-O (3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -120,6 +133,10 @@ int main() {
             
         case 5:
             play_word_game();
+            break; 
+            
+        case 6:
+            play_misere_game();
             break;   
 
         default:
