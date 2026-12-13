@@ -12,7 +12,7 @@ class PyramidBoard : public bgf::Board<char>
 private:
 
     static constexpr char BLANK = ' ';
-    static constexpr char BLOCKED = '#';
+    static constexpr char BLOCKED = '#';//to make the pyramid
 
 public:
 
@@ -24,6 +24,9 @@ public:
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
+    bool undo_move(const bgf::Move<char>& move)override;
+    std::unique_ptr<bgf::Board<char>> clone() const override;
+
 };
 
 class PyramidConsoleUI : public bgf::ConsoleUI<char>
@@ -33,4 +36,16 @@ public:
 
     std::array<std::shared_ptr<bgf::Player<char>>,2> setup_players()override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>&player)override;
+};
+
+class PyramidMinimaxPlayer : public bgf::Player<char>
+{
+private:
+    char opponent_symbol()const;
+    int minimax(bgf::Board<char>& sim_board,int depth,bool is_maximizing)const;//for AI to test posipol position
+
+public:
+    PyramidMinimaxPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
 };
