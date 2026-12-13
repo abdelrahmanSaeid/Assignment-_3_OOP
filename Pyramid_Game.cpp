@@ -97,10 +97,10 @@ array<shared_ptr<bgf::Player<char>>,2> PyramidConsoleUI::setup_players()
     bgf::PlayerType type2 = prompt_player_type("Player O");
 
     if(type2 == bgf::PlayerType::RANDOM)
-        {p2 = make_shared<bgf::RandomPlayer<char>>(name1, 'X');}
+        {p2 = make_shared<bgf::RandomPlayer<char>>(name2, 'O');}
 
     else 
-        {p2= make_shared<bgf::Player<char>>(name1, 'X', bgf::PlayerType::HUMAN);}
+        {p2= make_shared<bgf::Player<char>>(name2, 'O', bgf::PlayerType::HUMAN);}
     
     return {p1,p2};
 }

@@ -5,7 +5,7 @@
 #include "NumericalGame.h"
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
-//#include "Word_Game.h"
+#include "Word_Game.h"
 #include "Pyramid_Game.h"
 
 
@@ -68,14 +68,14 @@ void play_five_by_five() {
 
 // ==================== word_game ====================
 
-/*void play_word_game() {
+void play_word_game() {
     auto ui = make_shared<WordConsoleUI>();
     auto board = make_shared<WordBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
-}*/
+}
 
 // ==================== Pyramid_Game ====================
 
@@ -134,10 +134,10 @@ int main() {
             play_five_by_five();
             break;
             
-        /*case 5:
+        case 5:
             play_word_game();
             break;
-            */
+        
         case 8:
             play_Pyramid_Game();
             break;
