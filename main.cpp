@@ -1,9 +1,14 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+
+
 #include "NumericalGame.h"
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
-#include "Word_Game.h"
+//#include "Word_Game.h"
+#include "Pyramid_Game.h"
+
+
 #include <iostream>
 #include <limits>
 
@@ -63,15 +68,25 @@ void play_five_by_five() {
 
 // ==================== word_game ====================
 
-void play_word_game() {
+/*void play_word_game() {
     auto ui = make_shared<WordConsoleUI>();
     auto board = make_shared<WordBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
-}
+}*/
 
+// ==================== Pyramid_Game ====================
+
+void play_Pyramid_Game() {
+    auto ui = make_shared<PyramidConsoleUI>();
+    auto board = make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 // ==================== Main Menu ====================
 
 int main() {
@@ -85,7 +100,8 @@ int main() {
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
              << "4. Five-by-Five X-O (5x5)\n"
-             << "5. Word Game (3x3)\n"   
+             << "5. Word Game (3x3)\n" 
+             << "8. Pyramid Tic-Tac-Toe\n"  
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -118,9 +134,13 @@ int main() {
             play_five_by_five();
             break;
             
-        case 5:
+        /*case 5:
             play_word_game();
-            break;   
+            break;
+            */
+        case 8:
+            play_Pyramid_Game();
+            break;
 
         default:
             cout << "Invalid choice. Try again.\n";
