@@ -4,6 +4,7 @@
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
+#include "SUS_Game.h"
 #include "MisereGame.h"
 #include <iostream>
 #include <limits>
@@ -72,6 +73,16 @@ void play_word_game() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+// ==================== SUS GAME ====================
+
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 // ==================== Misere Game ====================
 
@@ -99,6 +110,7 @@ int main() {
              << "4. Five-by-Five X-O (5x5)\n"
              << "5. Word Game (3x3)\n" 
              << "6. Misere X-O (3x3)\n"
+             << "7. SUS-Game(3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -138,6 +150,9 @@ int main() {
         case 6:
             play_misere_game();
             break;   
+        case 7:
+            play_sus();
+            break;    
 
         default:
             cout << "Invalid choice. Try again.\n";
