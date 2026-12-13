@@ -1,11 +1,15 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+
+
 #include "NumericalGame.h"
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
+#include "Pyramid_Game.h"
 #include "SUS_Game.h"
 #include "MisereGame.h"
+
 #include <iostream>
 #include <limits>
 
@@ -95,6 +99,16 @@ void play_misere_game() {
     game.run();
 }
 
+// ==================== Pyramid_Game ====================
+
+void play_Pyramid_Game() {
+    auto ui = make_shared<PyramidConsoleUI>();
+    auto board = make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 // ==================== Main Menu ====================
 
 int main() {
@@ -109,6 +123,7 @@ int main() {
              << "3. Memory Tic-Tac-Toe (3x3)\n"
              << "4. Five-by-Five X-O (5x5)\n"
              << "5. Word Game (3x3)\n" 
+             << "8. Pyramid Tic-Tac-Toe\n"  
              << "6. Misere X-O (3x3)\n"
              << "7. SUS-Game(3x3)\n"
              << "0. Exit\n"
@@ -145,6 +160,10 @@ int main() {
             
         case 5:
             play_word_game();
+            break;
+        
+        case 8:
+            play_Pyramid_Game();
             break; 
             
         case 6:
