@@ -134,6 +134,18 @@ void playFourInARow() {
     game.run();
 }
 
+
+// ==================== DiamondGame ====================
+
+void play_diamnod_game() {
+    auto ui = make_shared<DiamondGameConsoleUI>();
+    auto board = make_shared<DiamondGameBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 // ==================== Main Menu ====================
 
 int main() {
@@ -153,6 +165,7 @@ int main() {
              << "8. Pyramid Tic-Tac-Toe\n" 
              <<"9. Four in a row-Game(3x3)\n"
              << "10. 4*4 Tic-Tac-Toe\n"
+            <<"11. Diamond Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -202,8 +215,12 @@ int main() {
             break;
         case 10:
             play_FourBy4_Game();
-            break;          
-        default:
+            break;  
+        case 11:
+            play_diamnod_game();
+            break;
+       
+            default:
             cout << "Invalid choice. Try again.\n";
             break;
         }
