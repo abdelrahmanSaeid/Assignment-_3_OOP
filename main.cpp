@@ -1,17 +1,15 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
-
-
 #include "NumericalGame.h"
 #include "Memory_TicTacToe.h"
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
+#include "MisereGame.h"
+#include "SUS_Game.h"
 #include "Pyramid_Game.h"
 #include "FourBy4_Game.h"
-#include "SUS_Game.h"
-#include "MisereGame.h"
 #include "FourInARow_Game.h"
-
+#include "DiamondGame.h"
 #include <iostream>
 #include <limits>
 
@@ -79,6 +77,18 @@ void play_word_game() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+// ==================== Misere Game ====================
+
+void play_misere_game() {
+    auto ui = make_shared<MisereGameConsoleUI>();
+    auto board = make_shared<MisereGameBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 // ==================== SUS GAME ====================
 
 void play_sus() {
@@ -90,11 +100,11 @@ void play_sus() {
     game.run();
 }
 
-// ==================== Misere Game ====================
+// ==================== Pyramid_Game ====================
 
-void play_misere_game() {
-    auto ui = make_shared<MisereGameConsoleUI>();
-    auto board = make_shared<MisereGameBoard>();
+void play_Pyramid_Game() {
+    auto ui = make_shared<PyramidConsoleUI>();
+    auto board = make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -113,17 +123,6 @@ void play_FourBy4_Game()
     game.run();
 }
 
-// ==================== Pyramid_Game ====================
-
-void play_Pyramid_Game() {
-    auto ui = make_shared<PyramidConsoleUI>();
-    auto board = make_shared<PyramidBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
 // ==================== Four in a Row ====================
 void playFourInARow() {
     auto ui = make_shared<FourInARowConsoleUI>();
@@ -134,15 +133,14 @@ void playFourInARow() {
     game.run();
 }
 
+// ==================== Diamond Game ====================
 
-// ==================== DiamondGame ====================
-
-void play_diamnod_game() {
+void play_diamond_game() {
     auto ui = make_shared<DiamondGameConsoleUI>();
     auto board = make_shared<DiamondGameBoard>();
     auto players = ui->setup_players();
 
-    bgf::GameEngine<int> game(board, players, ui);
+    bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
 
@@ -158,14 +156,14 @@ int main() {
              << "1. Classic X-O (3x3)\n"
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
-             << "4. Five-by-Five X-O (5x5)\n"  
-             << "5. Word Game (3x3)\n"  
+             << "4. Five-by-Five X-O (5x5)\n"
+             << "5. Word Game (3x3)\n"
              << "6. Misere X-O (3x3)\n"
              << "7. SUS-Game(3x3)\n"
-             << "8. Pyramid Tic-Tac-Toe\n" 
-             <<"9. Four in a row-Game(3x3)\n"
-             << "10. 4*4 Tic-Tac-Toe\n"
-            <<"11. Diamond Tic-Tac-Toe\n"
+             << "8. Pyramid Game (3x5)\n"
+             << "9. Four by Four-Game(4x4)\n"
+             << "10. Four in a Row-Game(6x7)\n"
+             << "11. Diamond Game (7x7)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -200,28 +198,34 @@ int main() {
             
         case 5:
             play_word_game();
-            break;            
+            break;   
+
         case 6:
             play_misere_game();
-            break;   
+            break;
+
         case 7:
             play_sus();
-            break;
-         case 8:
+            break; 
+            
+        case 8:
             play_Pyramid_Game();
             break;
+            
         case 9:
-            playFourInARow();
+           play_FourBy4_Game();
             break;
+            
         case 10:
-            play_FourBy4_Game();
+            playFourInARow();   
             break;  
+            
         case 11:
-            play_diamnod_game();
-            break;
-       
-            default:
-            cout << "Invalid choice. Try again.\n";
+            play_diamond_game();
+            break;    
+
+        default:
+            cout << "Invalid choice. Try again.\n"; 
             break;
         }
     }
