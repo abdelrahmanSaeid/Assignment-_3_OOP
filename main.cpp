@@ -7,6 +7,7 @@
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
 #include "Pyramid_Game.h"
+#include "FourBy4_Game.h"
 #include "SUS_Game.h"
 #include "MisereGame.h"
 
@@ -99,6 +100,18 @@ void play_misere_game() {
     game.run();
 }
 
+//=====================FourBy4_Game =====================
+
+void play_FourBy4_Game()
+{
+    auto ui = make_shared<FourBy4ConsoleUI>();
+    auto board = make_shared<FourBy4Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board,players,ui);
+    game.run();
+}
+
 // ==================== Pyramid_Game ====================
 
 void play_Pyramid_Game() {
@@ -122,10 +135,11 @@ int main() {
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
              << "4. Five-by-Five X-O (5x5)\n"
-             << "5. Word Game (3x3)\n" 
-             << "8. Pyramid Tic-Tac-Toe\n"  
+             << "5. Word Game (3x3)\n"   
              << "6. Misere X-O (3x3)\n"
              << "7. SUS-Game(3x3)\n"
+             << "8. 4*4 Tic-Tac-Toe\n"
+             << "9. Pyramid Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -161,17 +175,21 @@ int main() {
         case 5:
             play_word_game();
             break;
-        
-        case 8:
-            play_Pyramid_Game();
-            break; 
             
         case 6:
             play_misere_game();
             break;   
         case 7:
             play_sus();
+            break;
+             
+        case 8:
+            play_FourBy4_Game();
             break;    
+
+         case 9:
+            play_Pyramid_Game();
+            break;        
 
         default:
             cout << "Invalid choice. Try again.\n";
