@@ -164,7 +164,7 @@ int FourBy4MinimaxPlayer::evaluate_board(const bgf::Board<char> & sim_board) con
     auto eval_window = [&](char a, char b, char c)// we wian to chek 3 char in one line or one colum or in mian so bdl writ for each one this solv.
     {
       int ai_cont = (a== ai_sym) + (b == ai_sym) + (c == ai_sym);  
-      int opp_cont = (a== opp_cont) + (b == opp_cont) + (c == opp_cont);
+      int opp_cont = (a== opp_sym) + (b == opp_sym) + (c == opp_sym);
       int empty_cont = (a== ' ') + (b == ' ') + (c == ' ');
 
       if(ai_cont==2 && empty_cont==1) //if i have 2 pice in the same line and have empty pice +10 this good move 
@@ -283,7 +283,7 @@ optional<bgf::Move<char>> FourBy4MinimaxPlayer::choose_move()
         sim_board->update_board(move);
         
         int score = minimax(*sim_board,0,alpha,beta,false);
-        sim_board->undo_move();
+        sim_board->undo_move(move);
 
         if(score > best_score)
         {
