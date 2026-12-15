@@ -10,6 +10,7 @@
 #include "FourBy4_Game.h"
 #include "SUS_Game.h"
 #include "MisereGame.h"
+#include "FourInARow_Game.h"
 
 #include <iostream>
 #include <limits>
@@ -151,6 +152,7 @@ int main() {
              << "7. SUS-Game(3x3)\n"
              << "8. Pyramid Tic-Tac-Toe\n" 
              <<"9. Four in a row-Game(3x3)\n"
+             << "10. 4*4 Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -192,14 +194,15 @@ int main() {
         case 7:
             play_sus();
             break;
-             
-        case 8:
-            play_FourBy4_Game();
-            break;    
-
-         case 9:
+         case 8:
             play_Pyramid_Game();
             break;
+        case 9:
+            playFourInARow();
+            break;
+        case 10:
+            play_FourBy4_Game();
+            break;          
         default:
             cout << "Invalid choice. Try again.\n";
             break;
