@@ -122,6 +122,17 @@ void play_Pyramid_Game() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+// ==================== Four in a Row ====================
+void playFourInARow() {
+    auto ui = make_shared<FourInARowConsoleUI>();
+    auto board = make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 // ==================== Main Menu ====================
 
 int main() {
@@ -134,12 +145,12 @@ int main() {
              << "1. Classic X-O (3x3)\n"
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
-             << "4. Five-by-Five X-O (5x5)\n"
-             << "5. Word Game (3x3)\n"   
+             << "4. Five-by-Five X-O (5x5)\n"  
+             << "5. Word Game (3x3)\n"  
              << "6. Misere X-O (3x3)\n"
              << "7. SUS-Game(3x3)\n"
-             << "8. 4*4 Tic-Tac-Toe\n"
-             << "9. Pyramid Tic-Tac-Toe\n"
+             << "8. Pyramid Tic-Tac-Toe\n" 
+             <<"9. Four in a row-Game(3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -174,8 +185,7 @@ int main() {
             
         case 5:
             play_word_game();
-            break;
-            
+            break;            
         case 6:
             play_misere_game();
             break;   
@@ -189,8 +199,7 @@ int main() {
 
          case 9:
             play_Pyramid_Game();
-            break;        
-
+            break;
         default:
             cout << "Invalid choice. Try again.\n";
             break;
