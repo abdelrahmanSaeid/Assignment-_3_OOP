@@ -7,8 +7,10 @@
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
 #include "Pyramid_Game.h"
+#include "FourBy4_Game.h"
 #include "SUS_Game.h"
 #include "MisereGame.h"
+#include "FourInARow_Game.h"
 
 #include <iostream>
 #include <limits>
@@ -99,6 +101,18 @@ void play_misere_game() {
     game.run();
 }
 
+//=====================FourBy4_Game =====================
+
+void play_FourBy4_Game()
+{
+    auto ui = make_shared<FourBy4ConsoleUI>();
+    auto board = make_shared<FourBy4Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board,players,ui);
+    game.run();
+}
+
 // ==================== Pyramid_Game ====================
 
 void play_Pyramid_Game() {
@@ -132,12 +146,13 @@ int main() {
              << "1. Classic X-O (3x3)\n"
              << "2. Numerical X-O (3x3)\n"
              << "3. Memory Tic-Tac-Toe (3x3)\n"
-             << "4. Five-by-Five X-O (5x5)\n"
+             << "4. Five-by-Five X-O (5x5)\n"  
              << "5. Word Game (3x3)\n"  
              << "6. Misere X-O (3x3)\n"
              << "7. SUS-Game(3x3)\n"
              << "8. Pyramid Tic-Tac-Toe\n" 
-              <<"9. Four in a row-Game(3x3)\n"
+             <<"9. Four in a row-Game(3x3)\n"
+             << "10. 4*4 Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -172,19 +187,22 @@ int main() {
             
         case 5:
             play_word_game();
-            break;
-     
+            break;            
         case 6:
             play_misere_game();
             break;   
         case 7:
             play_sus();
-            break;    
-        case 8:
+            break;
+         case 8:
             play_Pyramid_Game();
-            break; 
-           case 9:
-             playFourInARow();  
+            break;
+        case 9:
+            playFourInARow();
+            break;
+        case 10:
+            play_FourBy4_Game();
+            break;          
         default:
             cout << "Invalid choice. Try again.\n";
             break;
