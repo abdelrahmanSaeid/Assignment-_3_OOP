@@ -178,7 +178,7 @@ int FourBy4MinimaxPlayer::evaluate_board(const bgf::Board<char> & sim_board) con
         for (int j =0 ;j<2;++j)//chek the row and colum
         {
             eval_window(sim_board.get_cell(i,j),sim_board.get_cell(i,j+1),sim_board.get_cell(i,j+2));
-            eval_window(sim_board.get_cell(i,j),sim_board.get_cell(i+1,j),sim_board.get_cell(i+2,j));
+            eval_window(sim_board.get_cell(j,i),sim_board.get_cell(j+1,i),sim_board.get_cell(j+2,i));
         }
     }
 
