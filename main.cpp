@@ -10,6 +10,7 @@
 #include "FourBy4_Game.h"
 #include "FourInARow_Game.h"
 #include "DiamondGame.h"
+#include "Infinity_Game.h"
 #include <iostream>
 #include <limits>
 
@@ -144,6 +145,18 @@ void play_diamond_game() {
     game.run();
 }
 
+//=====================Infinity_Game================
+
+void play_Infinity_Game()
+{
+    auto ui = make_shared<InfinityConsoleUI>();
+    auto board = make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board,players,ui);
+    game.run();
+}
+
 // ==================== Main Menu ====================
 
 int main() {
@@ -164,6 +177,7 @@ int main() {
              << "9. Four by Four-Game(4x4)\n"
              << "10. Four in a Row-Game(6x7)\n"
              << "11. Diamond Game (7x7)\n"
+             << "12. Infinity Game(3*3)"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -223,6 +237,10 @@ int main() {
         case 11:
             play_diamond_game();
             break;    
+
+        case 12:
+            play_Infinity_Game();
+            break;
 
         default:
             cout << "Invalid choice. Try again.\n"; 
